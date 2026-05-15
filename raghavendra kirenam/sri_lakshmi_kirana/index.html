@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sri Lakshmi Kirana Store - Village Grocery Store</title>
+    <meta name="description" content="మన ఊరి నమ్మకమైన కిరాణా షాపు. సులభంగా చీటీ ఫోటో తీసి సరుకులు ఆర్డర్ చేయండి.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Village Banner -->
+    <div class="village-announcement">
+        <span>✨ నమస్కారం! మన ఊరిలో నేరుగా ఇంటికే సరుకులు లేదా షాపు వద్ద పికప్</span>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="main-header">
+        <div class="container header-bar">
+            <a href="#" class="brand-area" onclick="switchTab('home')">
+                <div class="brand-logo">శ్రీ</div>
+                <div class="brand-titles">
+                    <span class="brand-name">శ్రీ లక్ష్మీ కిరాణా</span>
+                    <span class="brand-subtitle">Sri Lakshmi Kirana Store</span>
+                </div>
+            </a>
+            
+            <div class="header-controls">
+                <button class="btn-icon" onclick="toggleDarkMode()" title="వెలుతురు / చీకటి (Dark Mode)">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <button class="btn-icon" onclick="switchTab('contact')" title="ఫోన్ నంబర్">
+                    <span>📞</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Search & Voice Row -->
+        <div class="search-wrapper">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="main-search-input" class="search-input" placeholder="సరుకుల పేరు వెతకండి (Search items)..." oninput="handleSearch()">
+            </div>
+            <button class="btn-voice" onclick="simulateVoiceSearch()" title="మాట్లాడి వెతకండి (Voice Search)">
+                <span>🎙️</span>
+            </button>
+        </div>
+
+        <!-- SPECIAL AI FEATURE: AI SLIP TO CART BIG TRIGGER BANNER -->
+        <div class="ai-slip-banner" onclick="openAISlipModal()">
+            <div class="ai-banner-icon">📝</div>
+            <div class="ai-banner-content">
+                <div class="ai-banner-title">
+                    <span>AI చీటీ ఆర్డర్ (Slip to Cart)</span>
+                    <span style="font-size:0.75rem; background:#dc2626; color:#fff; padding:1px 6px; border-radius:8px;">క్రొత్తది</span>
+                </div>
+                <div class="ai-banner-desc">చేతితో రాసిన సరుకుల చీటీ ఫోటో తీయండి. ఆటోమేటిక్‌గా కార్ట్‌కి చేరతాయి!</div>
+            </div>
+            <button class="ai-banner-btn">ఫోటో తీయండి</button>
+        </div>
+
+        <!-- Quick Access Section -->
+        <div class="quick-controls">
+            <button class="quick-btn" onclick="triggerRepeatOrder()">
+                <span class="quick-btn-icon">🔄</span>
+                <div>
+                    <div style="font-size:0.8rem; color:var(--text-muted);">గత ఆర్డర్ మళ్లీ</div>
+                    <div style="color:var(--primary-dark);">Repeat Order</div>
+                </div>
+            </button>
+            <button class="quick-btn" onclick="switchTab('categories')">
+                <span class="quick-btn-icon">🗂️</span>
+                <div>
+                    <div style="font-size:0.8rem; color:var(--text-muted);">రకాల వారీగా</div>
+                    <div style="color:var(--secondary);">Categories</div>
+                </div>
+            </button>
+        </div>
+
+        <!-- =======================================================
+             VIEW 1: HOME VIEW
+             ======================================================= -->
+        <main class="app-view active-view" id="view-home">
+            
+            <!-- Festival Offer Banners -->
+            <div id="festival-banners-container">
+                <!-- Dynamically rendered festival offers -->
+            </div>
+
+            <!-- Categories Horizontal Scroller -->
+            <div class="section-header" style="margin-top:12px;">
+                <h2 class="section-title">సరుకుల రకాలు (Categories)</h2>
+                <span style="font-size:0.85rem; color:var(--primary); font-weight:700; cursor:pointer;" onclick="switchTab('categories')">అన్నీ చూడండి →</span>
+            </div>
+            <div class="horizontal-scroller" id="home-categories-scroller">
+                <!-- Dynamic categories -->
+            </div>
+
+            <!-- Most Bought in Village Section -->
+            <div class="section-header">
+                <h2 class="section-title">మన ఊరిలో ఎక్కువ కొనేవి (Most Bought)</h2>
+            </div>
+            <div class="products-grid" id="most-bought-grid">
+                <!-- Injected products -->
+            </div>
+
+            <!-- Family Monthly Combos Packs -->
+            <div class="section-header">
+                <h2 class="section-title">నెలవారీ సరుకుల ప్యాక్‌లు (Monthly Combos)</h2>
+            </div>
+            <div id="monthly-combos-container">
+                <!-- Injected combo packs -->
+            </div>
+
+            <!-- Daily Essentials Recommendations -->
+            <div class="section-header">
+                <h2 class="section-title">రోజువారీ అవసరాలు (Daily Essentials)</h2>
+            </div>
+            <div class="products-grid" id="essentials-grid">
+                <!-- Injected essentials -->
+            </div>
+
+            <!-- Customer Reviews Section -->
+            <div class="section-header">
+                <h2 class="section-title">మన ఊరి వారి మాటలు (Reviews)</h2>
+            </div>
+            <div id="village-reviews-container" style="margin-bottom:24px;">
+                <!-- Dynamically populated reviews -->
+            </div>
+        </main>
+
+
+        <!-- =======================================================
+             VIEW 2: CATEGORIES VIEW
+             ======================================================= -->
+        <main class="app-view" id="view-categories">
+            <div class="section-header" style="margin-top:8px;">
+                <h2 class="section-title">అన్ని సరుకుల రకాలు</h2>
+            </div>
+            
+            <!-- Category Pills Filter directly triggering products rendering -->
+            <div class="horizontal-scroller" id="full-categories-pills" style="margin-bottom:16px; flex-wrap:wrap; max-height:120px; overflow-y:auto;">
+                <!-- Full category tags -->
+            </div>
+
+            <div class="products-grid" id="category-products-grid">
+                <!-- Category items array -->
+            </div>
+        </main>
+
+
+        <!-- =======================================================
+             VIEW 3: CART VIEW
+             ======================================================= -->
+        <main class="app-view" id="view-cart">
+            <div class="section-header" style="margin-top:8px;">
+                <h2 class="section-title">మీ సరుకుల బుట్ట (Cart)</h2>
+            </div>
+
+            <!-- Empty State Warning -->
+            <div id="cart-empty-state" style="text-align:center; padding:40px 20px; display:none;">
+                <div style="font-size:3.5rem; margin-bottom:12px;">🛒</div>
+                <h3 style="color:var(--text-muted); margin-bottom:16px;">మీ బుట్ట ఖాళీగా ఉంది! (Cart is empty)</h3>
+                <button class="btn-add-big" style="max-width:200px; margin:0 auto; padding:12px;" onclick="switchTab('home')">సరుకులు కొనండి</button>
+            </div>
+
+            <!-- Cart list content -->
+            <div id="cart-filled-state">
+                <div class="cart-list-wrapper" id="cart-items-list">
+                    <!-- Dynamic cart lists -->
+                </div>
+
+                <!-- Total Bill Panel -->
+                <div style="background:var(--bg-card); border:2px solid var(--accent); padding:16px; border-radius:var(--radius-md); margin-bottom:20px;">
+                    <h3 style="font-size:1.1rem; color:var(--primary-dark); margin-bottom:12px; border-bottom:1px solid var(--border-color); padding-bottom:8px;">బిల్లు వివరాలు (Bill Summary)</h3>
+                    
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                        <span>మొత్తం వస్తువుల ధర (Subtotal):</span>
+                        <strong id="cart-subtotal-val">₹0</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px; color:var(--primary);">
+                        <span>ప్యాకింగ్ ఛార్జీ (Packing/Pickup):</span>
+                        <strong>ఉచితం (FREE)</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:1.25rem; font-weight:800; border-top:1px dashed var(--border-color); padding-top:10px; margin-top:8px; color:var(--secondary);">
+                        <span>చెల్లించాల్సిన మొత్తం (Total):</span>
+                        <strong id="cart-final-total">₹0</strong>
+                    </div>
+                </div>
+
+                <!-- Big Direct Actions -->
+                <button class="btn-add-big" style="background:var(--secondary); padding:14px; font-size:1.2rem; margin-bottom:12px;" onclick="switchTab('checkout')">
+                    <span>పూర్తి చిరునామా ఇవ్వండి (Proceed to Checkout)</span>
+                    <span>➔</span>
+                </button>
+
+                <button class="btn-add-big" style="background:#25d366; padding:14px; font-size:1.15rem; color:#000;" onclick="triggerWhatsAppStoreOrder()">
+                    <span>💬 వాట్సాప్ ద్వారా ఆర్డర్ పంపండి (Order via WhatsApp)</span>
+                </button>
+            </div>
+        </main>
+
+
+        <!-- =======================================================
+             VIEW 4: CHECKOUT VIEW
+             ======================================================= -->
+        <main class="app-view" id="view-checkout">
+            <div class="section-header" style="margin-top:8px;">
+                <h2 class="section-title">ఆర్డర్ నిర్ధారణ (Easy Checkout)</h2>
+            </div>
+
+            <div class="checkout-box">
+                <form id="village-checkout-form" onsubmit="confirmVillageOrder(event)">
+                    
+                    <div class="form-field">
+                        <label class="form-label">మీ పేరు (Your Name):</label>
+                        <input type="text" id="chk-name" class="form-input-big" required placeholder="ఉదాహరణకు: రామయ్య / లక్ష్మమ్మ">
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">ఫోన్ నంబర్ (Mobile Number):</label>
+                        <input type="tel" id="chk-phone" class="form-input-big" required pattern="[0-9]{10}" placeholder="10 అంకెల నంబర్ రాయండి">
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">ఇంటి నంబర్ / వీధి (House No & Street):</label>
+                        <input type="text" id="chk-street" class="form-input-big" required placeholder="వీధి పేరు, గుడి లేదా చెరువు దగ్గర">
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">ప్రత్యేక గమనికలు (Any Notes / Items info):</label>
+                        <input type="text" id="chk-notes" class="form-input-big" placeholder="సరుకులు బాగా ప్యాక్ చేయండి మొదలైనవి...">
+                    </div>
+
+                    <!-- Cash on Delivery Options UI highlighted beautifully -->
+                    <div class="cod-badge-box">
+                        <span style="font-size:2rem;">💵</span>
+                        <div>
+                            <div style="font-weight:800; font-size:1.1rem;">సరుకులు వచ్చాకే డబ్బులు (Cash on Delivery)</div>
+                            <div style="font-size:0.85rem; opacity:0.9;">ఇంటికి సరుకులు తెచ్చిన తర్వాతే డబ్బులు ఇవ్వండి. (No upfront payment needed)</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-add-big" style="background:var(--primary); padding:16px; font-size:1.25rem; margin-top:24px;">
+                        <span>✓ సరుకులు పంపండి (Confirm Direct Order)</span>
+                    </button>
+                </form>
+            </div>
+        </main>
+
+
+        <!-- =======================================================
+             VIEW 5: ORDERS TRACKER VIEW
+             ======================================================= -->
+        <main class="app-view" id="view-orders">
+            <div class="section-header" style="margin-top:8px;">
+                <h2 class="section-title">మీ ఆర్డర్ల సమాచారం (Order Status)</h2>
+            </div>
+
+            <div id="orders-tracker-wrapper">
+                <!-- Dynamically populated past or confirmed orders -->
+                <div style="text-align:center; padding:30px 10px; color:var(--text-muted);" id="no-order-placeholder">
+                    <p>ఇంకా ఏ ఆర్డర్లు పెట్టలేదు. (No orders placed yet)</p>
+                </div>
+            </div>
+        </main>
+
+
+        <!-- =======================================================
+             VIEW 6: CONTACT VIEW
+             ======================================================= -->
+        <main class="app-view" id="view-contact">
+            <div class="section-header" style="margin-top:8px;">
+                <h2 class="section-title">షాపు యజమాని నంబర్ (Contact)</h2>
+            </div>
+            <div class="checkout-box" style="text-align:center; padding:32px 16px;">
+                <div style="font-size:4rem; margin-bottom:12px;">🏪</div>
+                <h3 style="font-size:1.4rem; color:var(--primary); font-family:'Outfit';">శ్రీ లక్ష్మీ కిరాణా స్టోర్</h3>
+                <p style="color:var(--text-muted); margin-bottom:20px; font-weight:600;">Sri Lakshmi Kirana Store</p>
+                
+                <div style="background:var(--bg-main); padding:16px; border-radius:var(--radius-sm); border:2px dashed var(--secondary); margin-bottom:20px;">
+                    <div style="font-size:0.85rem; color:var(--text-muted);">మాట్లాడటానికి నంబర్:</div>
+                    <div style="font-size:1.6rem; font-weight:800; color:var(--text-main);">+91 98765 43210</div>
+                </div>
+
+                <p style="font-size:0.95rem; margin-bottom:24px;">మన ఊరి మధ్యలో, రామాలయం ప్రక్కన, ఉదయం 6 నుండి రాత్రి 9 వరకు తెరచి ఉంటుంది.</p>
+
+                <a href="tel:919876543210" class="btn-add-big" style="background:var(--secondary); padding:14px; text-decoration:none; display:inline-flex; width:auto; padding:12px 32px; margin:0 auto;">
+                    <span>📞 కాల్ చేయండి (Call Now)</span>
+                </a>
+            </div>
+        </main>
+
+
+        <!-- =======================================================
+             VIEW 7: ABOUT SHOP VIEW
+             ======================================================= -->
+        <main class="app-view" id="view-about">
+            <div class="section-header" style="margin-top:8px;">
+                <h2 class="section-title">మన షాపు గురించి (About Store)</h2>
+            </div>
+            <div class="checkout-box">
+                <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80" alt="Village Kirana setup" style="width:100%; height:180px; object-fit:cover; border-radius:var(--radius-sm); margin-bottom:16px;">
+                
+                <h3 style="color:var(--primary); font-size:1.25rem; margin-bottom:8px;">25 ఏళ్లుగా మన ఊరి సేవలో...</h3>
+                <p style="color:var(--text-muted); font-size:1rem; margin-bottom:12px; line-height:1.6;">
+                    గత 25 సంవత్సరాలుగా మన శ్రీ లక్ష్మీ కిరాణా స్టోర్ గ్రామంలోని ప్రతి ఇంటికి నాణ్యమైన, కల్తీ లేని సరుకులను అతి తక్కువ ధరలకే అందిస్తోంది. రైతుల వద్ద నుండి నేరుగా పప్పులు, గానుగ నూనెలు తెప్పిస్తాము.
+                </p>
+                <p style="color:var(--text-muted); font-size:1rem; line-height:1.6;">
+                    ఇప్పుడు పెద్దలకి, చదువు రాని వారికి కూడా సులభంగా ఉండేలా ఈ <strong>చీటీ ఫోటో ఆర్డర్ (Slip Upload)</strong> సదుపాయం తీసుకువచ్చాము. మీ ఆదరాభిమానాలకు ధన్యవాదాలు!
+                </p>
+            </div>
+        </main>
+
+    </div> <!-- End container -->
+
+
+    <!-- =======================================================
+         SPECIAL AI FEATURE MODAL: SLIP UPLOAD & SCANNER
+         ======================================================= -->
+    <div class="modal-overlay" id="ai-slip-modal-container" onclick="closeAISlipModal(event)">
+        <div class="modal-container" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeAISlipModal(event)">✕</button>
+            
+            <div class="ai-scan-ui">
+                <h3 style="font-family:'Outfit'; color:var(--secondary); font-size:1.35rem; margin-bottom:6px;">చేతిరాత చీటీ స్కాన్ (AI Slip Reader)</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted);">మీరు కాగితంపై రాసుకున్న సరుకుల లిస్ట్‌ను ఫోటో తీయండి. AI కెమెరా అక్షరాలను గుర్తించి సరుకులను కలుపుతుంది.</p>
+
+                <!-- Camera preview frame simulating active input -->
+                <div class="camera-preview-area" id="camera-frame">
+                    <div id="camera-idle-content">
+                        <div class="camera-icon-big">📸</div>
+                        <span style="font-weight:700; color:var(--text-muted);">కెమెరా ఆన్ చేయండి / ఫోటో ఎంచుకోండి</span>
+                    </div>
+
+                    <!-- Simulated Image overlay when loaded -->
+                    <img id="simulated-slip-img" src="https://images.unsplash.com/photo-1586201375761-83865001e8ac?auto=format&fit=crop&w=400&q=80" style="width:100%; height:100%; object-fit:cover; position:absolute; inset:0; display:none; opacity:0.6; filter:contrast(1.2);" alt="Slip preview">
+                    
+                    <!-- Scan animation light bar -->
+                    <div id="scan-laser" style="position:absolute; top:0; left:0; right:0; height:4px; background:#ea580c; box-shadow:0 0 12px #ea580c; display:none;"></div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                    <button class="btn-big-upload" style="flex:1; background:var(--primary);" onclick="triggerSlipCaptureSimulation()">
+                        <span>📷 ఫోటో తీయండి (Capture)</span>
+                    </button>
+                    <button class="btn-big-upload" style="flex:1; background:var(--accent); color:#000;" onclick="triggerSlipCaptureSimulation()">
+                        <span>📂 గ్యాలరీ (Upload)</span>
+                    </button>
+                </div>
+
+                <!-- Display Detected Items clearly before confirming -->
+                <div class="ai-results-wrapper" id="detected-slip-items-box">
+                    <div style="font-weight:800; color:var(--primary-dark); margin-bottom:8px; border-bottom:1px solid var(--border-color); padding-bottom:4px; display:flex; justify-content:space-between;">
+                        <span>గుర్తించిన సరుకులు (Detected Items):</span>
+                        <span style="color:var(--secondary);">✓ 5 రకాలు</span>
+                    </div>
+
+                    <div id="detected-items-rows">
+                        <!-- Populated by AI simulation -->
+                    </div>
+
+                    <button class="btn-add-big" style="background:var(--secondary); padding:14px; font-size:1.15rem; margin-top:12px;" onclick="confirmSlipItemsToCart()">
+                        <span>✓ ఈ సరుకులను బుట్టకు కలపండి (Add All to Cart)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Product Detail Popup simulation popup -->
+    <div class="modal-overlay" id="product-detail-modal" onclick="closeProductModal(event)">
+        <div class="modal-container" style="padding:0; overflow:hidden;" onclick="event.stopPropagation()">
+            <div id="product-modal-injection">
+                <!-- dynamic injection -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =======================================================
+         BIG VILLAGE BOTTOM FIXED NAVIGATION BAR
+         ======================================================= -->
+    <nav class="bottom-nav-bar">
+        <div class="bottom-nav-grid">
+            <a class="nav-tab active" id="tab-btn-home" onclick="switchTab('home')">
+                <span class="nav-tab-icon">🏠</span>
+                <span>షాపు (Home)</span>
+            </a>
+            <a class="nav-tab" id="tab-btn-categories" onclick="switchTab('categories')">
+                <span class="nav-tab-icon">🗂️</span>
+                <span>రకాలు (Items)</span>
+            </a>
+            <a class="nav-tab" id="tab-btn-cart" onclick="switchTab('cart')">
+                <span class="nav-tab-icon">🛒</span>
+                <span>బుట్ట (Cart)</span>
+                <span class="cart-bubble-count" id="cart-counter-bubble">0</span>
+            </a>
+            <a class="nav-tab" id="tab-btn-orders" onclick="switchTab('orders')">
+                <span class="nav-tab-icon">📦</span>
+                <span>ఆర్డర్లు (Orders)</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Interactive Feedback Toast -->
+    <div class="toast-msg" id="feedback-toast">సరుకు చేర్చబడింది!</div>
+
+    <!-- Scripts linked properly -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
